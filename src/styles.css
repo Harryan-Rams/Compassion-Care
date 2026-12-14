@@ -1,0 +1,133 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+
+  --shadow-soft: 0 2px 12px -4px color-mix(in oklab, var(--primary) 18%, transparent);
+  --shadow-elevated: 0 24px 48px -24px color-mix(in oklab, var(--primary) 35%, transparent);
+
+  --bg-gradient-hero: linear-gradient(135deg,
+    oklch(0.22 0.06 245) 0%,
+    oklch(0.32 0.09 230) 55%,
+    oklch(0.55 0.10 200) 100%);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Ocean Deep palette */
+  --background: oklch(0.985 0.005 220);
+  --foreground: oklch(0.20 0.05 240);
+
+  --surface: oklch(0.97 0.012 220);
+  --surface-foreground: oklch(0.22 0.05 240);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.05 240);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.05 240);
+
+  /* Deep navy */
+  --primary: oklch(0.25 0.07 245);
+  --primary-foreground: oklch(0.985 0.005 220);
+
+  /* Teal accent */
+  --secondary: oklch(0.93 0.025 210);
+  --secondary-foreground: oklch(0.25 0.07 245);
+
+  --muted: oklch(0.95 0.012 220);
+  --muted-foreground: oklch(0.48 0.03 240);
+
+  --accent: oklch(0.62 0.10 200);
+  --accent-foreground: oklch(0.985 0.005 220);
+
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: oklch(0.985 0.005 220);
+
+  --success: oklch(0.55 0.12 165);
+  --success-foreground: oklch(0.985 0.005 220);
+
+  --warning: oklch(0.72 0.15 70);
+  --warning-foreground: oklch(0.20 0.05 240);
+
+  --border: oklch(0.90 0.015 220);
+  --input: oklch(0.93 0.015 220);
+  --ring: oklch(0.45 0.10 215);
+}
+
+.dark {
+  --background: oklch(0.16 0.04 245);
+  --foreground: oklch(0.96 0.01 220);
+  --surface: oklch(0.20 0.05 245);
+  --surface-foreground: oklch(0.96 0.01 220);
+  --card: oklch(0.21 0.05 245);
+  --card-foreground: oklch(0.96 0.01 220);
+  --popover: oklch(0.21 0.05 245);
+  --popover-foreground: oklch(0.96 0.01 220);
+  --primary: oklch(0.72 0.10 200);
+  --primary-foreground: oklch(0.16 0.04 245);
+  --secondary: oklch(0.28 0.05 240);
+  --secondary-foreground: oklch(0.96 0.01 220);
+  --muted: oklch(0.24 0.04 240);
+  --muted-foreground: oklch(0.70 0.03 220);
+  --accent: oklch(0.62 0.10 200);
+  --accent-foreground: oklch(0.16 0.04 245);
+  --destructive: oklch(0.62 0.20 25);
+  --destructive-foreground: oklch(0.96 0.01 220);
+  --success: oklch(0.65 0.13 165);
+  --success-foreground: oklch(0.16 0.04 245);
+  --warning: oklch(0.78 0.15 70);
+  --warning-foreground: oklch(0.16 0.04 245);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.62 0.10 200);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
