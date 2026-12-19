@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" role="img" aria-label="Compassion Care">
+  <defs>
+    <linearGradient id="cc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A3E68" />
+      <stop offset="1" stop-color="#131C31" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="24" height="24" rx="5.3" fill="url(#cc-bg)" />
+  <path d="M5 4.5 L19 4.5 C19 12 16.2 17.6 12 20.5 C7.8 17.6 5 12 5 4.5 Z" fill="#ffffff" />
+  <path d="M12 15.6 C12 15.6 9 13.4 9 11.3 C9 10.15 9.85 9.4 10.8 9.4 C11.4 9.4 11.8 9.7 12 10.1 C12.2 9.7 12.6 9.4 13.2 9.4 C14.15 9.4 15 10.15 15 11.3 C15 13.4 12 15.6 12 15.6 Z" fill="#37A6BC" />
+</svg>

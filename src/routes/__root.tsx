@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -74,20 +75,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "A secure system for reporting challenges and managing counseling for vulnerable individuals." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "A secure system for reporting challenges and managing counseling for vulnerable individuals." },
+      { title: "Compassion Care" },
+      {
+        name: "description",
+        content:
+          "A secure system for reporting challenges and managing counseling for vulnerable individuals.",
+      },
+      { name: "author", content: "Harryan Rams" },
+      { name: "application-name", content: "Compassion Care" },
+      { name: "theme-color", content: "#1E2A44" },
+      // Enables "Add to Home Screen" / standalone window on iOS and Android.
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "Compassion Care" },
+      { property: "og:title", content: "Compassion Care" },
+      {
+        property: "og:description",
+        content:
+          "A secure system for reporting challenges and managing counseling for vulnerable individuals.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/icon-512.png" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Lovable App" },
-      { name: "twitter:description", content: "A secure system for reporting challenges and managing counseling for vulnerable individuals." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/536e01d6-30bf-461c-a7ca-e73d89e7990e/id-preview-b2541696--e6377036-acd4-4688-934d-b652032554cc.lovable.app-1779020935041.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/536e01d6-30bf-461c-a7ca-e73d89e7990e/id-preview-b2541696--e6377036-acd4-4688-934d-b652032554cc.lovable.app-1779020935041.png" },
+      { name: "twitter:title", content: "Compassion Care" },
+      {
+        name: "twitter:description",
+        content:
+          "A secure system for reporting challenges and managing counseling for vulnerable individuals.",
+      },
+      { name: "twitter:image", content: "/icon-512.png" },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {
@@ -105,6 +129,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   const { queryClient } = Route.useRouteContext();
+
+  // Register the service worker so the app can be installed ("Add to Home Screen").
+  useEffect(() => {
+    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {
+      /* registration failures are non-fatal */
+    });
+  }, []);
+
   return (
     <html lang="en">
       <head>
